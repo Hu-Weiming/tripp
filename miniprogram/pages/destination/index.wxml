@@ -1,0 +1,13 @@
+<view class="destination-page">
+  <view class="destination-nav"><custom-nav-bar title="{{navTransparent ? '' : region.name}}" back="{{true}}" transparent="{{navTransparent}}" /></view>
+  <view wx:if="{{loading && !region}}" class="destination-status" style="padding-top:{{navHeight + 48}}px">正在加载本地示例…</view>
+  <view wx:elif="{{error && !region}}" class="destination-status" style="padding-top:{{navHeight + 48}}px"><view>{{error}}</view><button class="destination-retry" bindtap="retry">重新加载</button></view>
+  <block wx:if="{{region}}">
+    <view class="destination-hero" style="height:{{heroHeight}}px"><image class="destination-hero-image" src="{{region.coverImage}}" mode="aspectFill" /><view class="destination-hero-shade"></view><view class="destination-hero-copy"><view class="destination-eyebrow">合成目的地 · {{tours.length}} 条示例线路</view><view class="destination-title">{{region.name}} · {{region.subtitle}}</view></view></view>
+    <view class="destination-content">
+      <view class="destination-card destination-intro-card"><view class="destination-intro">{{region.intro}}</view><view class="destination-meta-grid"><view class="destination-meta"><view class="meta-label">示例季节</view><view class="meta-value">{{region.season}}</view></view><view class="destination-meta"><view class="meta-label">示例说明</view><view class="meta-value">{{region.visaSummary}}</view></view><view class="destination-meta"><view class="meta-label">示例节奏</view><view class="meta-value">{{region.pace}}</view></view></view></view>
+      <view class="destination-tours"><view class="destination-section-heading"><text class="destination-section-title">{{region.name}}示例线路</text><text class="destination-count">共 {{visibleTours.length}} 条</text></view><scroll-view class="subtag-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}"><view class="subtag-list"><view wx:for="{{subTags}}" wx:key="*this" class="subtag-pill {{selectedTag === item ? 'subtag-selected' : ''}}" data-tag="{{item}}" bindtap="selectTag">{{item}}</view></view></scroll-view><view wx:if="{{visibleTours.length}}" class="destination-tour-list"><tour-full-card wx:for="{{visibleTours}}" wx:key="slug" tour="{{item}}" bind:touropen="openTour" /></view><view wx:else class="destination-card destination-empty"><view class="empty-heading">此标签没有匹配的示例</view><button class="destination-soft-button" bindtap="clearTag">查看全部示例线路</button></view></view>
+      <view class="destination-demo-note">图形与文字均为虚构界面示例，不对应真实旅行安排。</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,39 @@
+<view class="sheet-flex-root">
+  <scroll-view scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" class="sheet-flex-scroll">
+    <view class="sheet-flex-inner">
+      <view
+        class="month-any surface {{draft.length === 0 ? 'month-any-selected' : ''}}"
+        hover-class="month-any-hover"
+        hover-stay-time="80"
+        bindtap="clear"
+      >
+        <text class="month-any-title">不限出发月份</text>
+        <text class="month-any-check {{draft.length === 0 ? 'is-visible' : ''}}">✓</text>
+      </view>
+
+      <view wx:for="{{groups}}" wx:key="year" class="month-group">
+        <text class="month-year">{{item.year}} 年</text>
+        <view class="month-grid">
+          <view
+            wx:for="{{item.months}}"
+            wx:for-item="month"
+            wx:key="key"
+            class="month-cell {{month.checked ? 'month-selected' : ''}}"
+            hover-class="month-cell-hover"
+            hover-stay-time="80"
+            data-key="{{month.key}}"
+            bindtap="toggle"
+          >
+            {{month.cell}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="sheet-sticky-footer">
+    <button class="primary-button" bindtap="confirm">
+      {{draft.length ? '查看所选月份 (' + draft.length + ')' : '查看全部团期'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+dist/
+build/
+artifacts/
+.env
+.env.*
+*.log
+*.pem
+*.key
+project.private.config.json
+.DS_Store
+Thumbs.db

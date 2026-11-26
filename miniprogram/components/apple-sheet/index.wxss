@@ -1,0 +1,145 @@
+.sheet-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #000000;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sheet-backdrop.is-dragging {
+  transition: none;
+}
+
+.sheet-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 86vh;
+  background: #F5F5F7;
+  border-radius: 44rpx 44rpx 0 0;
+  box-shadow: 0 -12rpx 48rpx rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sheet-panel.is-dragging {
+  transition: none;
+}
+
+.sheet-drag-zone {
+  flex-shrink: 0;
+  background: #F5F5F7;
+}
+
+.grabber-hit {
+  padding: 18rpx 0 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grabber {
+  width: 72rpx;
+  height: 9rpx;
+  border-radius: 999rpx;
+  background: rgba(60, 60, 67, 0.28);
+  transition: background-color 160ms ease, width 160ms ease;
+}
+
+.grabber-active {
+  width: 84rpx;
+  background: rgba(60, 60, 67, 0.44);
+}
+
+.sheet-head {
+  padding: 12rpx 32rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+
+.sheet-head-side {
+  width: 64rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.sheet-head-end {
+  justify-content: flex-end;
+}
+
+.sheet-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 33rpx;
+  font-weight: 600;
+  letter-spacing: -0.4rpx;
+  color: #1D1D1F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-close {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: rgba(118, 118, 128, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.sheet-close-hover {
+  background: rgba(118, 118, 128, 0.22);
+  transform: scale(0.94);
+}
+
+.close-icon {
+  width: 26rpx;
+  height: 26rpx;
+  opacity: 0.72;
+}
+
+.sheet-scroll {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: 70vh;
+}
+
+.sheet-content {
+  padding: 28rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
+}
+
+.sheet-custom-body {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

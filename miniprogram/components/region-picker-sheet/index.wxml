@@ -1,0 +1,41 @@
+<view class="sheet-flex-root">
+  <scroll-view scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" class="sheet-flex-scroll">
+    <view class="sheet-flex-inner">
+      <view class="picker-list surface">
+        <view
+          class="picker-row {{draft.length === 0 ? 'picker-row-selected' : ''}}"
+          hover-class="picker-row-hover"
+          hover-stay-time="80"
+          bindtap="clear"
+        >
+          <view class="picker-row-main">
+            <text class="picker-row-title">全部目的地</text>
+          </view>
+          <text class="picker-check {{draft.length === 0 ? 'is-visible' : ''}}">✓</text>
+        </view>
+
+        <view
+          wx:for="{{rows}}"
+          wx:key="slug"
+          class="picker-row {{item.checked ? 'picker-row-selected' : ''}} {{index === rows.length - 1 ? 'picker-row-last' : ''}}"
+          hover-class="picker-row-hover"
+          hover-stay-time="80"
+          data-slug="{{item.slug}}"
+          bindtap="toggle"
+        >
+          <view class="picker-row-main">
+            <text class="picker-row-title">{{item.name}}</text>
+            <text class="caption picker-meta">{{item.tourCount}} 条示例线路</text>
+          </view>
+          <text class="picker-check {{item.checked ? 'is-visible' : ''}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="sheet-sticky-footer">
+    <button class="primary-button" bindtap="confirm">
+      {{draft.length ? '查看所选目的地 (' + draft.length + ')' : '查看全部目的地'}}
+    </button>
+  </view>
+</view>

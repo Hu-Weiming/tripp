@@ -1,0 +1,66 @@
+<view wx:if="{{rendered}}" class="sheet-root">
+  <view
+    class="sheet-backdrop {{dragging ? 'is-dragging' : ''}}"
+    style="opacity: {{backdropOpacity}};"
+    bindtap="onBackdropTap"
+    catchtouchmove="noop"
+  />
+
+  <view
+    class="sheet-panel {{visible ? 'is-visible' : ''}} {{dragging ? 'is-dragging' : ''}}"
+    style="transform: translate3d(0, {{visible ? dragY + 'px' : '100%'}}, 0);"
+  >
+    <!-- 顶部可拖拽把手 + 苹果对称标题栏 -->
+    <view
+      class="sheet-drag-zone"
+      bindtouchstart="onHandleTouchStart"
+      catchtouchmove="onHandleTouchMove"
+      bindtouchend="onHandleTouchEnd"
+      bindtouchcancel="onHandleTouchEnd"
+    >
+      <view class="grabber-hit">
+        <view class="grabber {{dragging ? 'grabber-active' : ''}}" />
+      </view>
+
+      <view class="sheet-head">
+        <view class="sheet-head-side" />
+        <text class="sheet-title">{{title}}</text>
+        <view class="sheet-head-side sheet-head-end">
+          <view
+            class="sheet-close"
+            hover-class="sheet-close-hover"
+            hover-stay-time="80"
+            catchtouchstart="noop"
+            catchtap="close"
+          >
+            <image src="/assets/icons/close.svg" class="close-icon" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 默认内置滚动模式（支持滚到顶部后无缝衔接下拉关闭） -->
+    <scroll-view
+      wx:if="{{scrollable}}"
+      scroll-y="{{!dragging}}"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+      bounces="{{false}}"
+      class="sheet-scroll"
+      bindscroll="onBodyScroll"
+      bindtouchstart="onBodyTouchStart"
+      bindtouchmove="onBodyTouchMove"
+      bindtouchend="onBodyTouchEnd"
+      bindtouchcancel="onBodyTouchEnd"
+    >
+      <view class="sheet-content">
+        <slot />
+      </view>
+    </scroll-view>
+
+    <!-- 自托管滚动 + 吸底主操作栏模式（用于多选器/保障详情等带吸底按钮的弹窗） -->
+    <view wx:else class="sheet-custom-body">
+      <slot />
+    </view>
+  </view>
+</view>

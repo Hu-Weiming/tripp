@@ -1,0 +1,19 @@
+{
+  "pages": ["pages/home/index", "pages/destination/index", "pages/tour-detail/index"],
+  "window": { "navigationStyle": "custom", "backgroundColor": "#F5F5F7", "backgroundTextStyle": "dark", "enablePullDownRefresh": false },
+  "usingComponents": {
+    "custom-nav-bar": "/components/custom-nav-bar/index",
+    "apple-sheet": "/components/apple-sheet/index",
+    "ranking-card": "/components/ranking-card/index",
+    "tour-compact-card": "/components/tour-compact-card/index",
+    "tour-full-card": "/components/tour-full-card/index",
+    "star-rating": "/components/star-rating/index",
+    "region-picker-sheet": "/components/region-picker-sheet/index",
+    "month-picker-sheet": "/components/month-picker-sheet/index",
+    "ranking-sheet": "/components/ranking-sheet/index",
+    "promise-sheet": "/components/promise-sheet/index",
+    "dates-sheet": "/components/dates-sheet/index"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

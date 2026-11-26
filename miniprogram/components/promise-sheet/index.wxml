@@ -1,0 +1,21 @@
+<view class="sheet-flex-root">
+  <scroll-view scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" class="sheet-flex-scroll">
+    <view class="sheet-flex-inner">
+      <view class="promise-body surface">
+        <text class="promise-lead">{{promise.lead || promise.leadText}}</text>
+        <view
+          wx:for="{{promise.points}}"
+          wx:key="*this"
+          class="promise-point {{index === promise.points.length - 1 ? 'promise-point-last' : ''}}"
+        >
+          <text class="point-check">✓</text>
+          <text class="point-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="sheet-sticky-footer">
+    <button class="primary-button" bindtap="action">{{promise.ctaText || '查看示例线路'}}</button>
+  </view>
+</view>

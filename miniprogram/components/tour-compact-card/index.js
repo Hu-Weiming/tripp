@@ -1,0 +1,1 @@
+const {price}=require('../../utils/format');Component({options:{addGlobalClass:true},properties:{tour:{type:Object,value:null,observer(value){if(value)this.setData({priceText:price(value.minPrice)});}}},data:{priceText:''},methods:{open(){if(this.data.tour)this.triggerEvent('touropen',{slug:this.data.tour.slug});}}});

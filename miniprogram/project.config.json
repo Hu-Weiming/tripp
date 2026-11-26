@@ -1,0 +1,9 @@
+{
+  "appid": "touristappid",
+  "projectname": "tripp",
+  "description": "Offline travel UI demo",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "libVersion": "3.4.0",
+  "setting": { "es6": true, "postcss": true, "minified": true, "urlCheck": true }
+}

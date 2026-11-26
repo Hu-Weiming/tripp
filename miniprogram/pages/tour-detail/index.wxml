@@ -1,0 +1,136 @@
+<view class="detail-page">
+  <view class="immersive-nav">
+    <custom-nav-bar title="{{navTransparent ? '' : '示例线路详情'}}" back="{{true}}" transparent="{{navTransparent}}" />
+  </view>
+
+  <view wx:if="{{loading && !tour}}" class="detail-status" style="padding-top:{{navHeight + 48}}px">正在加载行程…</view>
+  <view wx:elif="{{error && !tour}}" class="detail-status" style="padding-top:{{navHeight + 48}}px">
+    <view>{{error}}</view>
+    <button class="detail-retry" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:if="{{tour}}">
+    <view class="gallery-wrap" style="height:{{galleryHeight}}px">
+      <swiper wx:if="{{gallery.length}}" class="detail-gallery" current="{{galleryIndex}}" bindchange="onGalleryChange" circular="{{gallery.length > 1}}">
+        <swiper-item wx:for="{{gallery}}" wx:key="*this">
+          <image class="gallery-image" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewGallery" />
+        </swiper-item>
+      </swiper>
+      <view wx:if="{{gallery.length > 1}}" class="gallery-counter">{{galleryIndex + 1}} / {{gallery.length}}</view>
+      <button class="gallery-share" open-type="share"><text class="share-symbol">↗</text> 分享给好友</button>
+    </view>
+
+    <view class="detail-top-stack">
+      <view class="detail-card core-card">
+        <view class="core-spec">本地合成示例 · {{tour.groupSpec}}</view>
+        <view class="core-title">{{tour.title}}</view>
+        <view class="core-pricing">
+          <view class="adult-price"><text class="price-label">示例成人价</text><text class="price-yen">¥</text><text>{{adultPriceText}}</text></view>
+          <view class="child-price">示例儿童价 <text class="child-price-value">¥{{childPriceText}}</text> · {{visaShort}}</view>
+        </view>
+      </view>
+
+      <view class="detail-card curator-card">
+        <view class="curator-head">
+          <view class="curator-avatar">T</view>
+          <view class="curator-heading">
+            <view class="curator-title">示例线路说明</view>
+            <view class="curator-caption">用于展示文字层级与卡片布局</view>
+          </view>
+        </view>
+        <view class="curator-note">“{{tour.curatorNote}}”</view>
+      </view>
+
+      <view class="detail-card departure-card">
+        <view class="departure-heading">
+          <view class="detail-card-title">示例出发团期</view>
+          <button wx:if="{{dates.length}}" class="detail-link" bindtap="openDates">全部 {{dates.length}} 个示例 ›</button>
+        </view>
+        <scroll-view wx:if="{{dates.length}}" class="date-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" scroll-into-view="{{dateScrollTarget}}" scroll-with-animation="{{true}}">
+          <view class="date-list">
+            <view wx:for="{{dates}}" wx:key="id" id="departure-{{index}}" class="date-chip {{activeDateIdx === index ? 'date-chip-selected' : ''}} {{!item.available ? 'date-chip-unavailable' : ''}}" data-index="{{index}}" bindtap="selectDate">
+              <view class="date-caption"><text>{{item.weekday}}</text><text>{{item.seatsLabel}}</text></view>
+              <view class="date-value">{{item.shortDate}}</view>
+              <view class="date-price">¥{{item.priceText}}</view>
+            </view>
+          </view>
+        </scroll-view>
+        <view wx:else class="no-departures">本地数据中暂无示例团期。</view>
+      </view>
+    </view>
+
+    <view class="detail-tabs" style="top:{{navHeight}}px">
+      <view class="detail-segmented">
+        <view wx:for="{{tabs}}" wx:key="key" class="detail-tab {{activeTab === item.key ? 'detail-tab-active' : ''}}" data-tab="{{item.key}}" bindtap="switchDetailTab">{{item.title}}</view>
+      </view>
+    </view>
+
+    <view class="detail-panels">
+      <block wx:if="{{activeTab === 'overview'}}">
+        <view class="detail-card">
+          <view class="detail-card-title spaced-title">行程核心亮点</view>
+          <view class="highlight-stack">
+            <view wx:for="{{tour.highlights}}" wx:key="name" class="highlight-item">
+              <view class="highlight-title">{{item.name}}</view>
+              <view class="highlight-description">{{item.desc}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="detail-card">
+          <view class="overview-heading"><text class="detail-card-title">行程概览表</text><button class="detail-link" data-tab="daily" bindtap="switchDetailTab">看每日详情 ›</button></view>
+          <view class="overview-table">
+            <view class="overview-row overview-table-head"><view class="overview-day">天数</view><view class="overview-route">城市与核心游览</view><view class="overview-meals">早/中/晚</view></view>
+            <view wx:for="{{overviewRows}}" wx:key="day" class="overview-row">
+              <view class="overview-day">{{item.day}}</view>
+              <view class="overview-route"><view class="overview-route-main">{{item.routeMain}}</view><view wx:if="{{item.transport}}" class="overview-transport">{{item.transport}}</view><view class="overview-spots">{{item.spots}}</view></view>
+              <view class="overview-meals">{{item.b}}/{{item.l}}/{{item.d}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{activeTab === 'daily'}}">
+        <view wx:if="{{!tour.itineraryComplete}}" class="itinerary-notice">部分示例明细留空，用于展示待补状态；不会自动生成缺失行程。</view>
+        <view wx:for="{{itinerary}}" wx:key="day" class="detail-card day-card">
+          <view class="day-heading"><view class="day-heading-left"><text class="day-badge">Day {{item.day}}</text><text class="day-date">{{item.dateLabel}}</text></view><text class="day-region">{{tour.regionName}}</text></view>
+          <view wx:if="{{item.missing}}" class="missing-day"><view class="missing-title">详细安排待补充</view><view class="missing-description">仅展示本地数据中已填写的内容，概要可在「亮点概览」中查看。</view></view>
+          <block wx:else>
+            <view class="day-route"><view class="day-route-main">{{item.routeMain}}</view><view wx:if="{{item.transport}}" class="day-transport">{{item.transport}}</view></view>
+            <view class="day-body">
+              <view wx:for="{{item.spots}}" wx:for-item="spot" wx:key="name" class="spot-item">
+                <view class="spot-heading"><view class="spot-title">{{spot.name}}</view><view class="spot-tags"><text wx:if="{{spot.visitType}}" class="spot-tag">{{spot.visitType}}</text><text wx:if="{{spot.duration}}" class="spot-tag">{{spot.duration}}</text></view></view>
+                <view class="spot-description">{{spot.desc}}</view>
+                <image wx:if="{{spot.image}}" class="spot-image" src="{{spot.image}}" mode="aspectFill" lazy-load="{{true}}" data-src="{{spot.image}}" bindtap="previewSpot" />
+                <view wx:if="{{spot.tip}}" class="detail-callout"><text class="callout-label">提示：</text>{{spot.tip}}</view>
+              </view>
+              <view wx:if="{{item.localTip}}" class="detail-callout"><text class="callout-label">示例提示：</text>{{item.localTip}}</view>
+              <view class="day-accommodation"><view class="day-service-row"><text class="day-service-label">餐食</text><text>{{item.mealsText}}</text></view><view wx:if="{{item.hotel}}" class="day-service-row"><text class="day-service-label">住宿</text><text class="hotel-value">{{item.hotel}}</text></view></view>
+            </view>
+          </block>
+        </view>
+      </block>
+
+      <block wx:elif="{{activeTab === 'fees'}}">
+        <view class="detail-card"><view class="detail-card-title spaced-title">费用包含</view><view class="fee-list"><view wx:for="{{feesIncluded}}" wx:key="key" class="fee-row"><text wx:if="{{item.label}}" class="fee-label">{{item.label}}</text><text class="fee-body">{{item.body}}</text></view></view></view>
+        <view class="detail-card"><view class="detail-card-title spaced-title">费用不含</view><view class="fee-list"><view wx:for="{{feesExcluded}}" wx:key="key" class="fee-row"><text wx:if="{{item.label}}" class="fee-label">{{item.label}}</text><text class="fee-body">{{item.body}}</text></view></view></view>
+        <view class="detail-card"><view class="detail-card-title spaced-title">退改签阶梯比例表</view><view class="cancellation-table"><view class="cancellation-row cancellation-head"><text class="cancellation-period">取消时间节点</text><text class="cancellation-rate">扣费比例</text></view><view wx:for="{{tour.cancellationTable}}" wx:key="period" class="cancellation-row"><text class="cancellation-period">{{item.period}}</text><text class="cancellation-rate">{{item.rate}}</text></view></view></view>
+        <view class="detail-card"><view class="detail-card-title spaced-title">出行警示及产品说明</view><view class="notice-stack"><view wx:for="{{warnings}}" wx:key="key" class="detail-callout"><text wx:if="{{item.label}}" class="callout-label">{{item.label}}：</text>{{item.body}}</view></view></view>
+      </block>
+
+      <block wx:elif="{{activeTab === 'notes'}}">
+        <view class="detail-card"><view class="detail-card-title spaced-title">示例提示内容</view><view class="notice-stack"><view wx:for="{{precautions}}" wx:key="key" class="detail-callout"><text wx:if="{{item.label}}" class="callout-label">{{item.label}}：</text>{{item.body}}</view></view></view>
+        <view class="detail-card accordion-card"><view class="accordion-heading" data-key="domestic" bindtap="toggleConvention"><text>示例出行提示</text><text class="accordion-chevron">{{domesticOpen ? '⌃' : '⌄'}}</text></view><view wx:if="{{domesticOpen}}" class="convention-body"><view wx:for="{{conventions.domestic}}" wx:key="*this">{{index + 1}}. {{item}}</view></view></view>
+        <view class="detail-card accordion-card"><view class="accordion-heading" data-key="outbound" bindtap="toggleConvention"><text>界面交互说明</text><text class="accordion-chevron">{{outboundOpen ? '⌃' : '⌄'}}</text></view><view wx:if="{{outboundOpen}}" class="convention-body"><view wx:for="{{conventions.outbound}}" wx:key="*this">{{index + 1}}. {{item}}</view></view></view>
+      </block>
+    </view>
+
+    <view class="detail-bottom-bar">
+      <button class="demo-dates-button" bindtap="openDates">查看示例团期与日期联动</button>
+    </view>
+  </block>
+
+  <apple-sheet show="{{sheet.open}}" title="{{sheet.title}}" bind:close="closeSheet">
+    <dates-sheet wx:if="{{sheet.type === 'dates'}}" dates="{{dates}}" selected-index="{{activeDateIdx}}" bind:select="selectDate" />
+  </apple-sheet>
+</view>

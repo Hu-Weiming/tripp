@@ -1,0 +1,9 @@
+{
+  "name": "tripp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An offline native WeChat mini-program UI demo for travel discovery",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "check": "node scripts/check.cjs", "test": "node --test" }
+}

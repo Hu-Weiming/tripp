@@ -1,0 +1,6 @@
+<view class="nav {{transparent ? 'nav-transparent' : ''}}" style="height:{{navHeight}}px;padding-top:{{statusBarHeight}}px">
+  <view class="nav-inner" style="height:{{bodyHeight}}px;padding-right:{{rightPadding}}px">
+    <view wx:if="{{back}}" class="nav-back" bindtap="goBack"><image class="nav-icon" src="/assets/icons/back.svg" /></view>
+    <text class="nav-title">{{title}}</text><view wx:if="{{search}}" class="nav-search" bindtap="searchTap"><image class="nav-icon" src="/assets/icons/search.svg" /></view>
+  </view>
+</view>

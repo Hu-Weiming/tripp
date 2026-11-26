@@ -1,0 +1,1 @@
+<view class="stars {{readonly?'':'stars-editable'}}"><text wx:for="{{stars}}" wx:key="*this" data-value="{{item}}" bindtap="choose" class="star {{value>=item?'star-active':''}}">★</text></view>

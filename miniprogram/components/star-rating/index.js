@@ -1,0 +1,1 @@
+Component({options:{addGlobalClass:true},properties:{value:{type:Number,value:5},readonly:{type:Boolean,value:true}},data:{stars:[1,2,3,4,5]},methods:{choose(event){if(!this.data.readonly)this.triggerEvent('change',{value:Number(event.currentTarget.dataset.value)});}}});

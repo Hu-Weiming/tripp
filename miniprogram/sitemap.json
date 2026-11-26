@@ -1,0 +1,1 @@
+{ "desc": "Local UI demonstration", "rules": [{ "action": "disallow", "page": "*" }] }

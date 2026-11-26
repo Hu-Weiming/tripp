@@ -1,0 +1,2 @@
+<view class="rank-row" bindtap="open"><text class="rank-number {{index===0?'first':''}}">{{9>index?'0':''}}{{index+1}}</text><image class="rank-thumb" src="{{tour.coverImage}}" mode="aspectFill"/><view class="rank-copy"><text class="rank-title">{{tour.shortTitle || tour.title}}</text><view class="rank-meta"><text>{{tour.rankHighlightTag}}</text></view></view><view class="rank-price"><text wx:if="{{tour.minPrice}}">¥{{priceText}}<text class="rank-from">起</text></text><text wx:else class="caption">待确认</text></view></view>
+

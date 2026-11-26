@@ -1,0 +1,1 @@
+<view class="surface"><ranking-card wx:for="{{list}}" wx:key="slug" tour="{{item}}" index="{{index}}" bind:touropen="open"/></view><text class="ranking-note">演示排序仅用于展示界面，不代表真实推荐或评价。</text>

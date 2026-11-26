@@ -1,0 +1,1 @@
+Component({options:{addGlobalClass:true},properties:{list:{type:Array,value:[],observer(){wx.nextTick(()=>this.triggerEvent('resize',{}, {bubbles:true,composed:true}));}}},methods:{open(event){this.triggerEvent('touropen',event.detail);}}});

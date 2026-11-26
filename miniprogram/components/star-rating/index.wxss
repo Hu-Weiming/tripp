@@ -1,0 +1,1 @@
+.stars{display:flex;align-items:center;gap:4rpx;color:#D1D1D6;font-size:26rpx;line-height:1.2}.star-active{color:#FF9500}.stars-editable{font-size:56rpx;gap:12rpx}.stars-editable .star{padding:10rpx}
